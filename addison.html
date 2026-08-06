@@ -210,6 +210,68 @@
     </div>
   </section>
 
+  <!-- UNDER THE HOOD -->
+  <section class="project-section">
+    <div class="project-container">
+      <div class="section-label">Under the Hood</div>
+      <h2 class="section-heading">Built with Expo, Firebase, and Azure OpenAI</h2>
+      <p class="section-body">Addison is a React Native app shipped through Expo's managed workflow, with Firebase as the backend and Azure OpenAI powering task breakdown.</p>
+
+      <div class="stack-list" style="margin-top:28px;">
+        <div class="stack-item">
+          <span class="stack-name">Expo + React Native</span>
+          <span class="stack-desc">Managed workflow, EAS build and submit for iOS and Android</span>
+        </div>
+        <div class="stack-item">
+          <span class="stack-name">expo-router</span>
+          <span class="stack-desc">File-based navigation across every screen in the app</span>
+        </div>
+        <div class="stack-item">
+          <span class="stack-name">Firebase</span>
+          <span class="stack-desc">Auth, Firestore, Storage, and Analytics</span>
+        </div>
+        <div class="stack-item">
+          <span class="stack-name">Azure OpenAI</span>
+          <span class="stack-desc">JSON-mode chat completions power AI task breakdown</span>
+        </div>
+        <div class="stack-item">
+          <span class="stack-name">RevenueCat</span>
+          <span class="stack-desc">Subscription management across the App Store and Play Store</span>
+        </div>
+        <div class="stack-item">
+          <span class="stack-name">expo-notifications</span>
+          <span class="stack-desc">Local, on-device scheduling for every nudge and reminder</span>
+        </div>
+      </div>
+
+      <div class="stewardship-tech-block" style="margin-top:48px;">
+        <div class="section-label">How Smart Mode Works</div>
+        <h3 class="stewardship-tech-heading">One score, four signals, ranked live</h3>
+        <p class="section-body">Smart Mode, Addison's flagship sort, gives every task a live score so the thing most worth doing right now floats to the top.</p>
+        <div class="code-block code-block--light">
+          <div class="code-block-label">utils/taskOrdering.js</div>
+          <pre><code>score = 0.35 * importance
+      + 0.35 * urgency
+      + 0.15 * duration
+      + 0.15 * energyFit</code></pre>
+        </div>
+        <p class="section-body" style="margin-top:16px;">The most personal input is <code class="inline-code">energyFit</code>. It weighs a task's effort against the user's estimated energy at that hour, calculated from the wake and sleep schedule and energy peak they set during onboarding. An easy task rises to the top when the model reads the user as low energy, a demanding one rises when they're at their peak.</p>
+      </div>
+
+      <div class="stewardship-tech-block" style="margin-top:48px;">
+        <div class="section-label">AI Task Breakdown</div>
+        <h3 class="stewardship-tech-heading">One brain dump becomes three to seven timed steps</h3>
+        <p class="section-body">Adding a task in Brain Dump quietly kicks off AI generation in the background. Azure OpenAI runs the request in JSON mode and returns three to seven timed subtasks, ready by the time the user opens Focus Mode. No spinner, no blocked UI.</p>
+      </div>
+
+      <div class="stewardship-tech-block" style="margin-top:48px;">
+        <div class="section-label">Notifications &amp; Data</div>
+        <h3 class="stewardship-tech-heading">Nine nudges, one real-time source of truth</h3>
+        <p class="section-body">Nine distinct local notifications run off the device, from streak protection to a morning pick pulled straight from the Smart Mode ranking, tuned to nudge without nagging. Every task lives in Firestore and syncs in real time, so Brain Dump, Focus Mode, and Stats always read from the same source across iOS, Android, and web.</p>
+      </div>
+    </div>
+  </section>
+
   <!-- SKILLS -->
   <section class="project-section project-section--tint">
     <div class="project-container">
