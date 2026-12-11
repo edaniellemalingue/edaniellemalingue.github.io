@@ -439,3 +439,12 @@ document.querySelectorAll(".flip-card").forEach((card) => {
     btn.setAttribute("aria-expanded", String(open));
   });
 })();
+
+/* ---- Track "Let's talk" booking clicks (Google Ads conversion) ---- */
+document.addEventListener("click", (e) => {
+  const link = e.target.closest('a[href*="calendar.app.google"]');
+  if (!link) return;
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({ event: "book_call_click", link_location: link.className || "link" });
+  if (typeof gtag === "function") gtag("event", "book_call_click");
+});
