@@ -446,5 +446,12 @@ document.addEventListener("click", (e) => {
   if (!link) return;
   window.dataLayer = window.dataLayer || [];
   window.dataLayer.push({ event: "book_call_click", link_location: link.className || "link" });
-  if (typeof gtag === "function") gtag("event", "book_call_click");
+  if (typeof gtag === "function") {
+    gtag("event", "book_call_click");
+    gtag("event", "conversion", {
+      send_to: "AW-18628243243/XYBpCJG-7MkdEKve0bJF",
+      value: 1.0,
+      currency: "USD",
+    });
+  }
 });
