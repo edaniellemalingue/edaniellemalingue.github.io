@@ -440,18 +440,50 @@ document.querySelectorAll(".flip-card").forEach((card) => {
   });
 })();
 
-/* ---- Track "Let's talk" booking clicks (Google Ads conversion) ---- */
+/* ---- Analytics key events ----
+   book_call_click     "Let's talk" (also fires the Google Ads conversion)
+   resume_click        any Resume link
+   linkedin_click      my LinkedIn (not other people's)
+   email_click         any mailto link
+   case_study_engaged  30s on a case study page, or scrolled 75% of it */
+function track(name, params) {
+  if (typeof gtag === "function") gtag("event", name, params || {});
+}
+
 document.addEventListener("click", (e) => {
-  const link = e.target.closest('a[href*="calendar.app.google"]');
+  const link = e.target.closest("a[href]");
   if (!link) return;
-  window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push({ event: "book_call_click", link_location: link.className || "link" });
-  if (typeof gtag === "function") {
-    gtag("event", "book_call_click");
-    gtag("event", "conversion", {
+  const href = link.getAttribute("href");
+  const where = link.closest("nav") ? "nav" : link.closest("footer") ? "footer" : link.closest(".modal-card") ? "popup" : "page";
+
+  if (href.includes("calendar.app.google")) {
+    track("book_call_click", { link_location: where });
+    track("conversion", {
       send_to: "AW-18628243243/XYBpCJG-7MkdEKve0bJF",
       value: 1.0,
       currency: "USD",
     });
+  } else if (href.includes("resume.pdf")) {
+    track("resume_click", { link_location: where });
+  } else if (href.includes("linkedin.com/in/eunice-danielle")) {
+    track("linkedin_click", { link_location: where });
+  } else if (href.startsWith("mailto:")) {
+    track("email_click", { link_location: where });
   }
 });
+
+(function () {
+  if (!document.querySelector('link[href*="project.css"]')) return;
+  const page = location.pathname.replace(/^\/|\.html$/g, "") || "case-study";
+  let sent = false;
+  const send = (how) => {
+    if (sent) return;
+    sent = true;
+    track("case_study_engaged", { case_study: page, engaged_by: how });
+  };
+  setTimeout(() => { if (!document.hidden) send("time"); }, 30000);
+  window.addEventListener("scroll", () => {
+    const seen = (window.scrollY + window.innerHeight) / document.documentElement.scrollHeight;
+    if (seen >= 0.75) send("scroll");
+  }, { passive: true });
+})();
